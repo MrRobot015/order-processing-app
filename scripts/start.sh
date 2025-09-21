@@ -10,10 +10,10 @@
 # Exit immediately if a command exits with a non-zero status.
 set -e
 
-# A flag to check if tests should be run
+
 run_tests=0
 
-# Parse command-line flags
+
 while getopts "t" opt; do
   case $opt in
     t)
@@ -26,7 +26,7 @@ while getopts "t" opt; do
   esac
 done
 
-# Shift off the options so that we can handle other arguments later if needed.
+
 shift $((OPTIND-1))
 
 if [ $run_tests -eq 1 ]; then
