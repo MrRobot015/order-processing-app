@@ -1,15 +1,13 @@
-# Use a slimmed-down official OpenJDK image as the base
-FROM openjdk:17-jdk-slim
-
-# Set the working directory inside the container
+# Stage 1: Build
+FROM maven:3.9.2-eclipse-temurin-17 AS build
 WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
 
-# Copy the built JAR file from the target directory into the container's app directory
-# The JAR is typically named 'order-processing-system-0.0.1-SNAPSHOT.jar'
-COPY target/*.jar app.jar
-
-# Expose the port that the Spring Boot application will run on
+# Stage 2: Run
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
-
-# Define the command to run the application
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java","-jar","app.jar"]

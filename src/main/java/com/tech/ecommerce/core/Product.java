@@ -22,4 +22,5 @@ public class Product {
     private String name;
     private Integer stockQuantity;
     private BigDecimal price;
+
 }

@@ -31,13 +31,13 @@ shift $((OPTIND-1))
 
 if [ $run_tests -eq 1 ]; then
   echo "Starting Docker containers for testing..."
-  docker-compose up -d
+  docker compose up -d
 
   echo "Running Spring Boot tests..."
   ././mvnw test -Dspring.profiles.active=test
 
   echo "Tests finished. Stopping containers..."
-  docker-compose down
+  docker compose down
 
   echo "Test run complete."
 else
@@ -46,7 +46,7 @@ else
 
   echo "Starting Docker containers..."
   # Use --build to ensure the Dockerfile is rebuilt if there are changes
-  docker-compose up -d --build
+  docker compose up -d --build
 
   echo "Application is now running! Check it on http://localhost:8080"
 fi

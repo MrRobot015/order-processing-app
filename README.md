@@ -75,7 +75,6 @@ The application exposes the following REST API endpoints:
 ```http
 POST http://localhost:8080/api/orders
 Content-Type: application/json
-X-API-Key: YOUR_API_KEY_HERE
 
 {
   "customerId": "customer-123",

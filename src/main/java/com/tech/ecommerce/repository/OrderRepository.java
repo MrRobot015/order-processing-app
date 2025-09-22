@@ -15,7 +15,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     Page<Order> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
-    @Query(value = "SELECT new com.example.order.api.HighValueOrderDTO(o.id, o.customerId, o.totalAmount) FROM Order o WHERE o.totalAmount > 1000")
+    @Query(value = "SELECT new com.tech.ecommerce.api.HighValueOrderDTO(o.id, o.customerId, o.totalAmount) FROM Order o WHERE o.totalAmount > 1000")
     List<HighValueOrderDTO> findHighValueOrders();
 
 }
