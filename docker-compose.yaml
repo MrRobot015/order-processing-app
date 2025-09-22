@@ -5,32 +5,9 @@ services:
       context: ./
       dockerfile: Dockerfile
     container_name: order-processing-app
-    depends_on:
-      - db
     ports:
       - "8080:8080"
     volumes:
       - .:/app
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-      - DB_HOST=db
-      - DB_PORT=5432
-      - DB_NAME=order-db
-      - DB_USER=orderuser
-      - DB_PASSWORD=orderpassword
-
-  db:
-    image: postgres:13
-    container_name: postgres-db
-    restart: always
-    environment:
-      POSTGRES_DB: order-db
-      POSTGRES_USER: orderuser
-      POSTGRES_PASSWORD: orderpassword
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
